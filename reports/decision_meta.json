@@ -1,0 +1,88 @@
+{
+  "chosen_threshold": 0.07,
+  "naive_threshold": 0.5,
+  "assumptions": {
+    "exposure": "LIMIT_BAL",
+    "lgd": 0.6,
+    "intervention_cost_rate": 0.02,
+    "prevention_rate": 0.5
+  },
+  "oof_chosen": {
+    "threshold": 0.07,
+    "flagged_count": 20139,
+    "defaults_caught": 5121,
+    "false_positives": 15018,
+    "loss_without_intervention": 408504000.0,
+    "loss_with_intervention": 277653440.0,
+    "saving_vs_no_intervention": 130850560.0
+  },
+  "oof_naive": {
+    "threshold": 0.5,
+    "flagged_count": 2814,
+    "defaults_caught": 1909,
+    "false_positives": 905,
+    "loss_without_intervention": 408504000.0,
+    "loss_with_intervention": 357783720.0,
+    "saving_vs_no_intervention": 50720280.0
+  },
+  "test_chosen": {
+    "threshold": 0.07,
+    "flagged_count": 4947,
+    "defaults_caught": 1274,
+    "false_positives": 3673,
+    "loss_without_intervention": 109540608.0,
+    "loss_with_intervention": 73345857.6,
+    "saving_vs_no_intervention": 36194750.400000006
+  },
+  "test_naive": {
+    "threshold": 0.5,
+    "flagged_count": 739,
+    "defaults_caught": 485,
+    "false_positives": 254,
+    "loss_without_intervention": 109540608.0,
+    "loss_with_intervention": 95538608.0,
+    "saving_vs_no_intervention": 14002000.0
+  },
+  "sensitivity": [
+    {
+      "scenario": "Base",
+      "lgd": 0.6,
+      "prevention_rate": 0.5,
+      "oof_threshold": 0.07,
+      "oof_flagged": 20139,
+      "oof_saving_vs_no_int": 130850560.0
+    },
+    {
+      "scenario": "Low LGD",
+      "lgd": 0.4,
+      "prevention_rate": 0.5,
+      "oof_threshold": 0.1,
+      "oof_flagged": 17068,
+      "oof_saving_vs_no_int": 69975360.0
+    },
+    {
+      "scenario": "High LGD",
+      "lgd": 0.8,
+      "prevention_rate": 0.5,
+      "oof_threshold": 0.05,
+      "oof_flagged": 22293,
+      "oof_saving_vs_no_int": 194539960.0
+    },
+    {
+      "scenario": "Low prevention",
+      "lgd": 0.6,
+      "prevention_rate": 0.25,
+      "oof_threshold": 0.14,
+      "oof_flagged": 13004,
+      "oof_saving_vs_no_int": 42594960.0
+    },
+    {
+      "scenario": "High prevention",
+      "lgd": 0.6,
+      "prevention_rate": 0.75,
+      "oof_threshold": 0.05,
+      "oof_flagged": 22293,
+      "oof_saving_vs_no_int": 227525460.0
+    }
+  ]
+}
