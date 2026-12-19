@@ -5,44 +5,107 @@
     "exposure": "LIMIT_BAL",
     "lgd": 0.6,
     "intervention_cost_rate": 0.02,
-    "prevention_rate": 0.5
+    "prevention_rate": 0.5,
+    "note": "Hypothetical NT$ scenario on 2005 Taiwan data \u2014 not real bank savings."
   },
   "oof_chosen": {
     "threshold": 0.07,
     "flagged_count": 20139,
+    "flagged_pct": 0.839125,
     "defaults_caught": 5121,
     "false_positives": 15018,
     "loss_without_intervention": 408504000.0,
     "loss_with_intervention": 277653440.0,
-    "saving_vs_no_intervention": 130850560.0
+    "loss_with_intervention_per_client": 11568.893333333333,
+    "saving_vs_no_intervention": 130850560.0,
+    "saving_vs_no_intervention_per_client": 5452.106666666667
   },
   "oof_naive": {
     "threshold": 0.5,
     "flagged_count": 2814,
+    "flagged_pct": 0.11725,
     "defaults_caught": 1909,
     "false_positives": 905,
     "loss_without_intervention": 408504000.0,
     "loss_with_intervention": 357783720.0,
-    "saving_vs_no_intervention": 50720280.0
+    "loss_with_intervention_per_client": 14907.655,
+    "saving_vs_no_intervention": 50720280.0,
+    "saving_vs_no_intervention_per_client": 2113.345
   },
   "test_chosen": {
     "threshold": 0.07,
     "flagged_count": 4947,
+    "flagged_pct": 0.8245,
     "defaults_caught": 1274,
     "false_positives": 3673,
     "loss_without_intervention": 109540608.0,
     "loss_with_intervention": 73345857.6,
-    "saving_vs_no_intervention": 36194750.400000006
+    "loss_with_intervention_per_client": 12224.309599999999,
+    "saving_vs_no_intervention": 36194750.400000006,
+    "saving_vs_no_intervention_per_client": 6032.458400000001
   },
   "test_naive": {
     "threshold": 0.5,
     "flagged_count": 739,
+    "flagged_pct": 0.12316666666666666,
     "defaults_caught": 485,
     "false_positives": 254,
     "loss_without_intervention": 109540608.0,
     "loss_with_intervention": 95538608.0,
-    "saving_vs_no_intervention": 14002000.0
+    "loss_with_intervention_per_client": 15923.101333333334,
+    "saving_vs_no_intervention": 14002000.0,
+    "saving_vs_no_intervention_per_client": 2333.6666666666665
   },
+  "capacity_analysis": [
+    {
+      "capacity_pct": 5,
+      "oof_threshold": 0.6886,
+      "test_flagged_count": 326,
+      "test_flagged_pct": 0.05433333333333333,
+      "precision": 0.7116564417177914,
+      "recall": 0.17483044461190655,
+      "loss_with_intervention": 103232208.0,
+      "loss_per_client": 17205.368,
+      "saving_vs_naive_05_total": -7693600.0,
+      "saving_vs_naive_05_per_client": -1282.2666666666667
+    },
+    {
+      "capacity_pct": 10,
+      "oof_threshold": 0.5597,
+      "test_flagged_count": 640,
+      "test_flagged_pct": 0.10666666666666667,
+      "precision": 0.68125,
+      "recall": 0.3285606631499623,
+      "loss_with_intervention": 96594408.0,
+      "loss_per_client": 16099.068,
+      "saving_vs_naive_05_total": -1055800.0,
+      "saving_vs_naive_05_per_client": -175.96666666666667
+    },
+    {
+      "capacity_pct": 20,
+      "oof_threshold": 0.3384,
+      "test_flagged_count": 1199,
+      "test_flagged_pct": 0.19983333333333334,
+      "precision": 0.5621351125938282,
+      "recall": 0.5079125847776941,
+      "loss_with_intervention": 88777208.0,
+      "loss_per_client": 14796.201333333333,
+      "saving_vs_naive_05_total": 6761400.0,
+      "saving_vs_naive_05_per_client": 1126.9
+    },
+    {
+      "capacity_pct": 30,
+      "oof_threshold": 0.2283,
+      "test_flagged_count": 1807,
+      "test_flagged_pct": 0.3011666666666667,
+      "precision": 0.4582180409518539,
+      "recall": 0.6239638281838734,
+      "loss_with_intervention": 84525808.0,
+      "loss_per_client": 14087.634666666667,
+      "saving_vs_naive_05_total": 11012800.0,
+      "saving_vs_naive_05_per_client": 1835.4666666666667
+    }
+  ],
   "sensitivity": [
     {
       "scenario": "Base",
@@ -50,7 +113,8 @@
       "prevention_rate": 0.5,
       "oof_threshold": 0.07,
       "oof_flagged": 20139,
-      "oof_saving_vs_no_int": 130850560.0
+      "oof_saving_vs_no_int": 130850560.0,
+      "oof_saving_vs_no_int_per_client": 5452.106666666667
     },
     {
       "scenario": "Low LGD",
@@ -58,7 +122,8 @@
       "prevention_rate": 0.5,
       "oof_threshold": 0.1,
       "oof_flagged": 17068,
-      "oof_saving_vs_no_int": 69975360.0
+      "oof_saving_vs_no_int": 69975360.0,
+      "oof_saving_vs_no_int_per_client": 2915.64
     },
     {
       "scenario": "High LGD",
@@ -66,7 +131,8 @@
       "prevention_rate": 0.5,
       "oof_threshold": 0.05,
       "oof_flagged": 22293,
-      "oof_saving_vs_no_int": 194539960.0
+      "oof_saving_vs_no_int": 194539960.0,
+      "oof_saving_vs_no_int_per_client": 8105.831666666667
     },
     {
       "scenario": "Low prevention",
@@ -74,7 +140,8 @@
       "prevention_rate": 0.25,
       "oof_threshold": 0.14,
       "oof_flagged": 13004,
-      "oof_saving_vs_no_int": 42594960.0
+      "oof_saving_vs_no_int": 42594960.0,
+      "oof_saving_vs_no_int_per_client": 1774.79
     },
     {
       "scenario": "High prevention",
@@ -82,7 +149,8 @@
       "prevention_rate": 0.75,
       "oof_threshold": 0.05,
       "oof_flagged": 22293,
-      "oof_saving_vs_no_int": 227525460.0
+      "oof_saving_vs_no_int": 227525460.0,
+      "oof_saving_vs_no_int_per_client": 9480.2275
     }
   ]
 }

@@ -68,7 +68,7 @@ def group_metrics(df: pd.DataFrame, group_col: str, threshold: float) -> list[di
                 "default_rate": float(y_true.mean()),
                 "roc_auc": auc,
                 "flag_rate": flag_rate,
-                "approval_rate": float(1.0 - flag_rate),
+                "not_flagged_rate": float(1.0 - flag_rate),
                 "fpr": fpr,
                 "fnr": fnr,
             }
@@ -98,7 +98,7 @@ def append_fairness_limitations(fairness_df: pd.DataFrame, threshold: float) -> 
 {marker}
 - Post-hoc audit evaluated on the held-out test set (`6,000` clients) at the OOF-chosen threshold `{threshold:.2f}` using audit-only columns (`SEX`, `EDUCATION`, `MARRIAGE`, `AGE`). Models were **not** retrained with demographics.
 - **Largest flag-rate gap (groups with n >= 50):** `{best_gap[0]}` — {best_gap[2]} vs {best_gap[3]} (**{best_gap[1]:.1%}** spread).
-- Full per-group breakdown (ROC-AUC, flag/approval rate, FPR, FNR) is saved in `reports/fairness.csv`.
+- Full per-group breakdown (ROC-AUC, flag/not-flagged rate, FPR, FNR) is saved in `reports/fairness.csv`. Flagged means selected for intervention, **not** declined or rejected.
 - **Honest limitations:** Excluding demographic columns does **not** guarantee fairness, because non-demographic inputs (especially `LIMIT_BAL`, bill amounts, and repayment history) correlate with protected attributes and historical credit access. Several subgroups (`EDUCATION` unknown/others, `MARRIAGE` unknown/others, `AGE` 60+) have small test counts, making their ROC-AUC, FPR, and FNR estimates noisy. Finally, this is a 2005 Taiwan dataset — disparities and base rates will not generalize directly to UK or modern lending portfolios, and this model must not be used for real credit decisions without legal, regulatory, and fairness remediation.
 """
     DECISION_SUMMARY_MD.write_text(content + "\n" + section.lstrip("\n"), encoding="utf-8")
