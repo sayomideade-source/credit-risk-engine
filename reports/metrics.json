@@ -1,0 +1,61 @@
+{
+  "split": {
+    "strategy": "stratified_80_20",
+    "random_state": 42,
+    "n_train": 24000,
+    "n_test": 6000
+  },
+  "threshold": 0.5,
+  "features": [
+    "LIMIT_BAL",
+    "log10_limit_bal",
+    "BILL_AMT1",
+    "PAY_AMT1",
+    "mean_bill_6m",
+    "mean_payment_6m",
+    "credit_utilisation",
+    "mean_utilisation_6m",
+    "bill_nonpositive",
+    "payment_ratio",
+    "mean_payment_ratio_6m",
+    "pay_0_clamped",
+    "pay_2_clamped",
+    "pay_3_clamped",
+    "pay_4_clamped",
+    "pay_5_clamped",
+    "pay_6_clamped",
+    "max_months_late",
+    "count_months_late_ge2",
+    "late_status_trend",
+    "bill_range",
+    "bill_mean_abs_change"
+  ],
+  "excluded_columns": [
+    "ID",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "default_next_month"
+  ],
+  "winner": "hist_gradient_boosting",
+  "selection_metric": "pr_auc",
+  "models": {
+    "logistic_regression": {
+      "roc_auc": 0.7520142085133358,
+      "pr_auc": 0.5230247082048701,
+      "precision": 0.6517985611510791,
+      "recall": 0.3413715146948003,
+      "f1": 0.44807121661721067,
+      "brier_score": 0.13953549554237293
+    },
+    "hist_gradient_boosting": {
+      "roc_auc": 0.7780805928524283,
+      "pr_auc": 0.5511938735692552,
+      "precision": 0.6562922868741543,
+      "recall": 0.3654860587792012,
+      "f1": 0.46950629235237173,
+      "brier_score": 0.13509776495386466
+    }
+  }
+}
